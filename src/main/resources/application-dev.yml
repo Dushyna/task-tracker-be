@@ -56,10 +56,10 @@ app:
 jwt:
   at:
     live-in-min: ${JWT_AT_LIVE_IN_MIN:10}
-    secret: ${JWT_AT_SECRET:local_dev_secret_key_must_be_very_long_32_characters_minimum}
+    secret: ${JWT_AT_SECRET:localDevSecretKeyMustBeVeryLong32CharactersMinimum123}
   rt:
     live-in-min: ${JWT_RT_LIVE_IN_MIN:1440}
-    secret: ${JWT_RT_SECRET:local_dev_secret_key_must_be_very_long_32_characters_minimum}
+    secret: ${JWT_RT_SECRET:localDevSecretKeyMustBeVeryLong32CharactersMinimum123}
 
 springdoc:
   swagger-ui:
