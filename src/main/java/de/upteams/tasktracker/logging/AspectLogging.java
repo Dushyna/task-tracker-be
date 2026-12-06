@@ -1,27 +1,22 @@
 package de.upteams.tasktracker.logging;
 
+import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
  * Class that contains pointcuts and advices for AOP-logging
  */
+@Slf4j
 @Aspect
 @Component
 public class AspectLogging {
 
     /**
-     * Instance of Logger
+     * Pointcut for all methods of all services inside the application package
      */
-    private final Logger logger = LoggerFactory.getLogger(AspectLogging.class);
-
-    /**
-     * Pointcut for all methods of all services
-     */
-    @Pointcut("execution(* *..*Service*.*(..))")
+    @Pointcut("execution(* de.upteams.tasktracker..*Service*.*(..))")
     public void allServiceMethods() {
     }
 
@@ -35,7 +30,7 @@ public class AspectLogging {
         String className = joinPoint.getTarget().getClass().getSimpleName();
         String methodName = joinPoint.getSignature().getName();
         Object[] args = joinPoint.getArgs();
-        logger.info("Method {} of the class {} called with arguments: {}.", methodName, className, args);
+        log.info("Method {} of the class {} called with arguments: {}.", methodName, className, args);
     }
 
     /**
@@ -47,7 +42,7 @@ public class AspectLogging {
     public void afterAllServiceMethods(JoinPoint joinPoint) {
         String className = joinPoint.getTarget().getClass().getSimpleName();
         String methodName = joinPoint.getSignature().getName();
-        logger.info("Method {} of the class {} finished its job.", methodName, className);
+        log.info("Method {} of the class {} finished its job.", methodName, className);
     }
 
     /**
@@ -60,7 +55,7 @@ public class AspectLogging {
     public void afterReturningForAllServiceMethods(JoinPoint joinPoint, Object result) {
         String className = joinPoint.getTarget().getClass().getSimpleName();
         String methodName = joinPoint.getSignature().getName();
-        logger.info("Method {} of the class {} successfully returned result: {}.", methodName, className, result);
+        log.info("Method {} of the class {} successfully returned result: {}.", methodName, className, result);
     }
 
     /**
@@ -73,7 +68,7 @@ public class AspectLogging {
     public void afterThrowingForAllServiceMethods(JoinPoint joinPoint, Exception e) {
         String className = joinPoint.getTarget().getClass().getSimpleName();
         String methodName = joinPoint.getSignature().getName();
-        logger.warn("Method {} of the class {} threw {} with message: {}.",
+        log.warn("Method {} of the class {} threw {} with message: {}.",
                 methodName, className, e.getClass().getSimpleName(), e.getMessage());
     }
 }
