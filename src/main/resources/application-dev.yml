@@ -50,6 +50,8 @@ app:
   base-url: ${BASE_URL:http://localhost:5173}
   upload:
     dir: ${UPLOAD_DIR:uploads/attachments}
+  cors:
+    allowed-origins: http://localhost:5173,http://82.165.11.157,https://dushyna.site,http://dushyna.site
 
 #1 day = 1440min
 #7 day = 10080min
